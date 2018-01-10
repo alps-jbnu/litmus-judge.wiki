@@ -1,5 +1,12 @@
 ## Service
 
+서비스에 등록하기 전에 파일의 권한을 변경합니다.
+
+```
+$ chmod 744 service.sh
+```
+
+
 서비스 등록을 위해 `/etc/systemd/system/judge.service` 스크립트를 다음과 같이 작성합니다.
 
 ```
@@ -15,11 +22,12 @@ ExecStart=/my/repo/path/service.sh
 WantedBy=multi-user.target
 ```
 
-`JudgeUser`와 `JudgeGroup`을 실행할 유저의 정보에 맞게 수정합니다.
+`JudgeUser`와 `JudgeGroup`을 실행할 유저의 정보에 맞게 수정합니다. `ExecStart`도 이 레포지토리의 service.sh 파일 경로로 설정합니다.
 
 작성한 스크립트를 서비스에 등록하기 위해 아래의 명령들을 실행합니다.
 
 ```
+$ chmod 664 /etc/systemd/system/judge.service
 $ systemctl daemon-reload
 $ systemctl enable judge.service
 $ systemctl start judge.service
@@ -34,6 +42,8 @@ $ service judge status
  Main PID: 8516 (service.sh)
 ...
 ```
+
+[[참고 - How to automatically execute shell script at startup boot]](https://linuxconfig.org/how-to-automatically-execute-shell-script-at-startup-boot-on-systemd-linux)
 
 
 ## Log
