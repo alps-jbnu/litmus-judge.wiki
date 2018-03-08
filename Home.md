@@ -49,3 +49,5 @@ $ service judge status
 ## Log
 
 별도의 수정이 없다면 채점 저지는 `/var/log/syslog` 파일에 기록되고 있을 것입니다.
+
+`sudo grc tail -F /var/log/syslog`로 확인이 가능합니다.
